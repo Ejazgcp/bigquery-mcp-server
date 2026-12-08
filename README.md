@@ -9,7 +9,7 @@ An MCP server that lets an LLM explore and query BigQuery safely.
 - `run_query`: SELECT only, with dry-run cost check, byte cap, and row limit
 
 ## Safety
-- A dry run rejects anything that is not a SELECT
+- Only SELECT or WITH statements are accepted: a keyword check, then a dry-run statement-type check
 - Queries above the byte cap (default 1 GB) are blocked before running
 - Hard `maximum_bytes_billed` on the real job
 - No credentials stored in the repo
@@ -63,10 +63,6 @@ Lets analysts query a warehouse through an LLM without risking cost overruns or 
 }
 SELECT * FROM `bigquery-public-data.github_repos.contents` -> Blocked: query would scan 2,682,117,727,103 bytes, above the cap of 1,000,000,000. 
 
-DROP TABLE IF EXISTS `bigquery-public-data.samples.shakespeare` -> Error: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/YOUR_PROJECT/jobs?prettyPrint=false: Access Denied: Table bigquery-public-data:samples.shakespeare: Permission bigquery.tables.delete denied on table bigquery-public-data:samples.shakespeare (or it may not exist).
-
-Location: None
-Job ID: 36c3d834-95d1-47dd-8b5f-c785d0276aa1
- 
+DROP TABLE IF EXISTS `bigquery-public-data.samples.shakespeare` -> Blocked: only SELECT queries are allowed (got DROP). 
 
 ```

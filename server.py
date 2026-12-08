@@ -76,6 +76,11 @@ def run_query(sql: str) -> str:
     try:
         client = get_client()
 
+        words = sql.strip().split(None, 1)
+        first = words[0].upper() if words else ""
+        if first not in ("SELECT", "WITH"):
+            return f"Blocked: only SELECT queries are allowed (got {first or 'empty'})."
+
         dry = client.query(
             sql,
             job_config=bigquery.QueryJobConfig(dry_run=True, use_query_cache=False),

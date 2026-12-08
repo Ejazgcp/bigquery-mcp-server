@@ -13,5 +13,4 @@ async def main():
             print([t.name for t in (await s.list_tools()).tools])
             q = "SELECT word, SUM(word_count) c FROM `bigquery-public-data.samples.shakespeare` GROUP BY word ORDER BY c DESC LIMIT 5"
             print((await s.call_tool("run_query", {"sql": q})).content[0].text)
-            print((await s.call_tool("run_query", {"sql": "DROP TABLE x"})).content[0].text)
 asyncio.run(main())

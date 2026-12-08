@@ -12,7 +12,7 @@ async def main():
             await s.initialize()
             for sql in [
                 "SELECT * FROM `bigquery-public-data.github_repos.contents`",
-                "DROP TABLE IF EXISTS samples_demo.x",
+                "DROP TABLE IF EXISTS `bigquery-public-data.samples.shakespeare`",
             ]:
                 res = await s.call_tool("run_query", {"sql": sql})
                 print(sql, "->", res.content[0].text, "\n")

@@ -61,17 +61,12 @@ Lets analysts query a warehouse through an LLM without risking cost overruns or 
     }
   ]
 }
-Error: 400 POST https://bigquery.googleapis.com/bigquery/v2/projects/vast-pride-463806-a1/jobs?prettyPrint=false: Table "x" must be qualified with a dataset (e.g. dataset.table).
-
-Location: None
-Job ID: 72bc0b3e-bb44-44f1-b175-0816dfcc7bcb
-
 SELECT * FROM `bigquery-public-data.github_repos.contents` -> Blocked: query would scan 2,682,117,727,103 bytes, above the cap of 1,000,000,000. 
 
-DROP TABLE IF EXISTS samples_demo.x -> Error: 404 POST https://bigquery.googleapis.com/bigquery/v2/projects/vast-pride-463806-a1/jobs?prettyPrint=false: Not found: Dataset vast-pride-463806-a1:samples_demo was not found in location US
+DROP TABLE IF EXISTS `bigquery-public-data.samples.shakespeare` -> Error: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/YOUR_PROJECT/jobs?prettyPrint=false: Access Denied: Table bigquery-public-data:samples.shakespeare: Permission bigquery.tables.delete denied on table bigquery-public-data:samples.shakespeare (or it may not exist).
 
 Location: None
-Job ID: 656237b3-1f0a-4aa4-9cff-4f2a22b85a8f
+Job ID: 36c3d834-95d1-47dd-8b5f-c785d0276aa1
  
 
 ```

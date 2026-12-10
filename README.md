@@ -15,14 +15,36 @@ An MCP server that lets an LLM explore and query BigQuery safely.
 - No credentials stored in the repo
 
 ## Setup
+## Setup
+
+**Mac / Linux / Cloud Shell**
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-gcloud auth application-default login
+gcloud auth application-default login   # not needed in Cloud Shell
 export GCP_PROJECT_ID=your-project-id
 python test_client.py
+python test_safety.py
 ```
 
+**Windows (PowerShell)**
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+gcloud auth application-default login
+$env:GCP_PROJECT_ID="your-project-id"
+python test_client.py
+python test_safety.py
+```
+If PowerShell blocks scripts, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+
+**Credentials note:** the server loads your gcloud login file (`application_default_credentials.json`) directly instead of letting the Google auth library run `gcloud` in the background, which hung under MCP on Windows. If the file isn't found, it falls back to the library's default behavior.
+
+**Try it with the MCP Inspector** (needs Node.js)
+```bash
+npx @modelcontextprotocol/inspector python server.py
+```
 ## Config
 | Variable | Default | Meaning |
 |---|---|---|

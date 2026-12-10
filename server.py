@@ -14,10 +14,29 @@ MAX_ROWS = int(os.getenv("BQ_MAX_ROWS", 100))
 _client = None
 
 
+def _adc_file_credentials():
+    # Load the gcloud login file directly. This stops google-auth from running
+    # "gcloud" as a subprocess, which hangs when this server runs over stdio on Windows.
+    path = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
+    if not path:
+        base = os.getenv("APPDATA") or os.path.join(os.path.expanduser("~"), ".config")
+        path = os.path.join(base, "gcloud", "application_default_credentials.json")
+    if not os.path.isfile(path):
+        return None
+    try:
+        import google.auth
+        creds, _ = google.auth.load_credentials_from_file(
+            path, scopes=["https://www.googleapis.com/auth/cloud-platform"]
+        )
+        return creds
+    except Exception:
+        return None
+
+
 def get_client() -> bigquery.Client:
     global _client
     if _client is None:
-        _client = bigquery.Client(project=PROJECT_ID)
+        _client = bigquery.Client(project=PROJECT_ID, credentials=_adc_file_credentials())
     return _client
 
 

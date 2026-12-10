@@ -36,6 +36,8 @@ def _adc_file_credentials():
 def get_client() -> bigquery.Client:
     global _client
     if _client is None:
+        if not PROJECT_ID:
+            raise RuntimeError("GCP_PROJECT_ID is not set")
         _client = bigquery.Client(project=PROJECT_ID, credentials=_adc_file_credentials())
     return _client
 
@@ -93,12 +95,12 @@ def describe_table(table: str) -> str:
 def run_query(sql: str) -> str:
     """Run a read-only SELECT query. Capped by bytes billed and row count."""
     try:
-        client = get_client()
-
         words = sql.strip().split(None, 1)
         first = words[0].upper() if words else ""
         if first not in ("SELECT", "WITH"):
             return f"Blocked: only SELECT queries are allowed (got {first or 'empty'})."
+
+        client = get_client()
 
         dry = client.query(
             sql,
